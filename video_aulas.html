@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video Aulas - Simplesmente Amigurumi</title>
+    <!-- Link para o Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+        /* Estilo para a barra de rolagem do menu lateral */
+        #sidebar::-webkit-scrollbar {
+            width: 8px;
+        }
+        #sidebar::-webkit-scrollbar-track {
+            background: #2d3748; /* cinza escuro */
+        }
+        #sidebar::-webkit-scrollbar-thumb {
+            background-color: #4a5568; /* cinza mais claro */
+            border-radius: 10px;
+        }
+        /* Garante que o vídeo do YouTube seja responsivo */
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%; /* Proporção 16:9 */
+            height: 0;
+            overflow: hidden;
+            width: 100%;
+        }
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+    </style>
+    <!-- Importa a fonte Poppins do Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="bg-gray-900 text-white">
+
+    <div class="flex flex-col md:flex-row min-h-screen">
+        
+        <!-- === Menu Lateral (Sidebar) === -->
+        <aside id="sidebar" class="w-full md:w-80 bg-gray-800 p-4 md:h-screen md:overflow-y-auto">
+            <h2 class="text-xl font-bold mb-4 border-b border-gray-700 pb-2">Módulos do Curso</h2>
+            <nav>
+                <ul id="lesson-list">
+                    <!-- Lista de Aulas será gerada pelo JavaScript -->
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- === Conteúdo Principal === -->
+        <main class="flex-1 p-4 md:p-8">
+            <div class="max-w-4xl mx-auto">
+                <header class="mb-6">
+                    <p>Olá, aqui você aprende do zero ao avançado.</p>
+                    <p class="text-gray-400 text-sm">Conclua as aulas pra Gerar o Certificado.</p>
+                </header>
+
+                <!-- Título da Aula Atual -->
+                <h1 id="lesson-title" class="text-2xl md:text-3xl font-bold mb-6">AULA 01 - MATERIAIS NECESSÁRIOS</h1>
+
+                <!-- Player de Vídeo -->
+                <div id="video-player" class="video-container rounded-lg overflow-hidden shadow-lg bg-black">
+                    <iframe 
+                        id="youtube-iframe"
+                        src="" 
+                        title="YouTube video player" 
+                        frameborder="0" 
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                        allowfullscreen>
+                    </iframe>
+                </div>
+
+                <!-- Botão de Próxima Aula -->
+                <div class="flex justify-end mt-6">
+                    <button id="next-lesson-btn" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2 px-6 rounded-lg transition-colors flex items-center">
+                        <span>Próxima Aula</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 ml-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
+                    </button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // === BANCO DE DADOS DAS AULAS ===
+        // IMPORTANTE: Adicione ou edite suas aulas aqui!
+        const lessons = [
+            { title: "AULA 01 - MATERIAIS NECESSÁRIOS", videoId: "b7MJyNoCP60" },
+            { title: "AULA 02: ANEL MÁGICO AM", videoId: "uLtBXXBe9O8" },
+            { title: "AULA 03: CORRENTINHA CORR", videoId: "_4G-w49DAx0" },
+            { title: "AULA 04: PONTO BAIXO PB", videoId: "cMea8fNDwAY" },
+            { title: "AULA 5 - PONTO BAIXÍSSIMO (PBX)", videoId: "-gpR357XXBc" },
+            { title: "AULA 06: PONTO ALTO (PA)", videoId: "3RcrPfGsI5Q" },
+            { title: "AULA 07: MEIO PONTO ALTO (MPA)", videoId: "0oRCYi7lwec" },
+            { title: "AULA 08: PONTO ALTO DUPLO (PAD)", videoId: "FaKYlovZAVM" },
+            { title: "AULA 9 - PONTO ALTO TRIPLO", videoId: "v2mN8BxqrnY" },
+            { title: "AULA 10 - AUMENTO (AUM)", videoId: "yJc_gQ9kn40" },
+            { title: "Aprenda Ler Receitas Amigurumi", videoId: "xRuuN1VHMbw" },
+            { title: "Materiais Básicos para o Seu primeiro amigurumi", videoId: "AilLf-Ql4iQ" },
+            { title: "Amigurumi do Zero - Como um amigurumi é feito", videoId: "phL3MGSHA8o" },
+            { title: "Crochetando a Sua primeira Bolinha", videoId: "xzcFsGBRfYI" },
+            // Adicione mais aulas conforme necessário...
+        ];
+
+        // === LÓGICA DA PÁGINA ===
+        const lessonListElement = document.getElementById('lesson-list');
+        const lessonTitleElement = document.getElementById('lesson-title');
+        const youtubeIframe = document.getElementById('youtube-iframe');
+        const nextLessonBtn = document.getElementById('next-lesson-btn');
+
+        let currentLessonIndex = 0;
+
+        // Função para carregar uma aula específica
+        function loadLesson(index) {
+            currentLessonIndex = index;
+            const lesson = lessons[index];
+            lessonTitleElement.textContent = lesson.title;
+            youtubeIframe.src = `https://www.youtube.com/embed/${lesson.videoId}`;
+            updateLessonListUI();
+        }
+
+        // Função para atualizar a aparência do menu
+        function updateLessonListUI() {
+            const allLessonItems = document.querySelectorAll('.lesson-item');
+            allLessonItems.forEach((item, index) => {
+                item.classList.toggle('bg-emerald-600', index === currentLessonIndex);
+                item.classList.toggle('text-white', index === currentLessonIndex);
+                item.classList.toggle('bg-gray-700', index !== currentLessonIndex);
+                item.classList.toggle('hover:bg-gray-600', index !== currentLessonIndex);
+            });
+
+            // Esconde o botão "Próxima Aula" se for a última aula
+            nextLessonBtn.style.display = currentLessonIndex === lessons.length - 1 ? 'none' : 'flex';
+        }
+
+        // Gera a lista de aulas no menu lateral
+        lessons.forEach((lesson, index) => {
+            const listItem = document.createElement('li');
+            listItem.innerHTML = `
+                <button class="lesson-item w-full text-left p-3 my-1 rounded-lg transition-colors">
+                    ${lesson.title}
+                </button>
+            `;
+            listItem.querySelector('button').addEventListener('click', () => loadLesson(index));
+            lessonListElement.appendChild(listItem);
+        });
+
+        // Evento do botão "Próxima Aula"
+        nextLessonBtn.addEventListener('click', () => {
+            if (currentLessonIndex < lessons.length - 1) {
+                loadLesson(currentLessonIndex + 1);
+            }
+        });
+
+        // Carrega a primeira aula ao iniciar a página
+        loadLesson(0);
+    </script>
+</body>
+</html>

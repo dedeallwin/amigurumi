@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fábrica de Amigurumi - Área de Membros</title>
+    <!-- Link para o Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Pequeno ajuste para garantir que a fonte fique legal */
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+    </style>
+    <!-- Importa a fonte Poppins do Google Fonts para um visual mais moderno -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="bg-gray-900 text-white">
+
+    <div class="container mx-auto px-4 py-8">
+
+        <!-- Logotipo ou Título Principal -->
+        <header class="text-center mb-12">
+            <img src="https://b09ef2ddbff7457f81bcc132b2895b18.cdn.bubble.io/cdn-cgi/image/w=128,h=42,f=auto,dpr=1,fit=contain/f1732469399197x337690645035961600/logo__1_-removebg-preview.png" alt="Logo Fábrica de Amigurumis" class="mx-auto mb-4 h-12">
+            <h1 class="text-3xl md:text-4xl font-bold">Fábrica de Amigurumis</h1>
+            <p class="text-gray-400">Sua área exclusiva de receitas e ferramentas</p>
+        </header>
+
+        <main>
+            <!-- Seção: Cursos amigurumi & Receitas Grátis -->
+            <section id="cursos">
+                <h2 class="text-2xl font-bold text-center mb-6">Curso amigurumi & Receitas Premium</h2>
+                <!-- Grid responsivo: 2 colunas no celular, 4 em telas maiores -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
+
+                    <!-- Card 1: Simplesmente Amigurumi -->
+                    <a href="curso_amigurumi.html" class="block bg-gradient-to-br from-blue-500 to-cyan-400 p-4 rounded-xl shadow-lg transform hover:scale-105 transition-transform duration-300">
+                        <div class="flex flex-col items-center text-center h-full">
+                            <h3 class="font-semibold text-lg mb-2">Simplesmente Amigurumi</h3>
+                            <!-- IMPORTANTE: Troque o 'src' pela URL da sua imagem -->
+                            <img src="https://i.imgur.com/6GgWMEi.png" alt="Simplesmente Amigurumi" class="w-24 h-24 object-cover rounded-md my-4">
+                            <span class="mt-auto bg-red-500 text-white font-bold py-2 px-6 rounded-full">Acessar</span>
+                        </div>
+                    </a>
+
+                    <!-- Card 2: Mega Combo Gráficos -->
+                    <div class="block bg-gradient-to-br from-pink-500 to-rose-400 p-4 rounded-xl shadow-lg cursor-not-allowed">
+                        <div class="flex flex-col items-center text-center h-full">
+                            <h3 class="font-semibold text-lg mb-2">Mega Combo Gráficos de Crochê</h3>
+                             <!-- IMPORTANTE: Troque o 'src' pela URL da sua imagem -->
+                            <img src="https://b09ef2ddbff7457f81bcc132b2895b18.cdn.bubble.io/cdn-cgi/image/w=192,h=192,f=auto,dpr=1,fit=contain/f1754270756013x681577756052294100/basket-of-yarn-and-needles-watercolor-isolated-ai-generative-png.webp" alt="Mega Combo Gráficos" class="w-24 h-24 object-cover rounded-md my-4 filter grayscale">
+                            <div class="mt-auto flex flex-col items-center text-white">
+                                <svg class="h-8 w-8 mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+                                <span class="font-bold text-sm">Libera em 7 dias</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 3: Patrones gratis -->
+                    <a href="patrones_gratis.html" class="block bg-gradient-to-br from-blue-600 to-indigo-500 p-4 rounded-xl shadow-lg transform hover:scale-105 transition-transform duration-300">
+                        <div class="flex flex-col items-center text-center h-full">
+                            <h3 class="font-semibold text-lg mb-2">Patrones gratis amigurumi</h3>
+                             <!-- IMPORTANTE: Troque o 'src' pela URL da sua imagem -->
+                            <img src="https://b09ef2ddbff7457f81bcc132b2895b18.cdn.bubble.io/cdn-cgi/image/w=192,h=188,f=auto,dpr=1,fit=contain/f1754397874898x906437914152412400/receita-bob-esponja-amigurumi-receita-de-boneca-amigurumi-removebg-preview.png" alt="Patrones gratis" class="w-24 h-24 object-cover rounded-md my-4">
+                            <span class="mt-auto bg-red-500 text-white font-bold py-2 px-6 rounded-full">Ver</span>
+                        </div>
+                    </a>
+                    
+                    <!-- Card 4: Ganchillos grátis -->
+                    <a href="ganchillos_gratis.html" class="block bg-gradient-to-br from-rose-400 to-fuchsia-400 p-4 rounded-xl shadow-lg transform hover:scale-105 transition-transform duration-300">
+                        <div class="flex flex-col items-center text-center h-full">
+                            <h3 class="font-semibold text-lg mb-2">Ganchillos grátis amigurumi</h3>
+                             <!-- IMPORTANTE: Troque o 'src' pela URL da sua imagem -->
+                            <img src="https://b09ef2ddbff7457f81bcc132b2895b18.cdn.bubble.io/cdn-cgi/image/w=192,h=192,f=auto,dpr=1,fit=contain/f1754398395316x894596695672428900/Design-sem-nome-2024-03-08T161906.804.png" alt="Ganchillos grátis" class="w-24 h-24 object-cover rounded-md my-4">
+                            <span class="mt-auto bg-red-500 text-white font-bold py-2 px-6 rounded-full">Ver</span>
+                        </div>
+                    </a>
+                </div>
+            </section>
+
+            <!-- Seção: Ferramentas e apps -->
+            <section id="ferramentas" class="mt-16">
+                <h2 class="text-2xl font-bold text-center mb-6">Ferramentas e apps</h2>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
+                    <!-- Botão 1: Calculadora -->
+                    <a href="calculadora.html" class="bg-gray-800 p-4 rounded-xl flex flex-col items-center justify-center text-center hover:bg-gray-700 transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 mb-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h3m-3-10h.01M9 10h.01M12 10h.01M15 10h.01M9 13h.01M12 13h.01M15 13h.01M4 7h16a1 1 0 011 1v10a1 1 0 01-1 1H4a1 1 0 01-1-1V8a1 1 0 011-1z" /></svg>
+                        <span class="text-sm">Calculadora Inteligente</span>
+                    </a>
+                    <!-- Botão 2: Tradutor -->
+                    <a href="https://translate.google.com/?hl=pt&sl=auto&tl=es&op=docs" class="bg-gray-800 p-4 rounded-xl flex flex-col items-center justify-center text-center hover:bg-gray-700 transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 mb-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" /></svg>
+                        <span class="text-sm">Tradutor PDF</span>
+                    </a>
+                </div>
+            </section>
+
+            
+            <!-- Seção: Ofertas & Achadinhos -->
+            <section id="ofertas" class="mt-16">
+                <h2 class="text-2xl font-bold text-center mb-6">Ofertas & Achadinhos</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 md:gap-6">
+                     <!-- Botão 1: Comprar materiais -->
+                     <a href="#" class="bg-gray-800 p-4 rounded-xl flex flex-col items-center justify-center text-center hover:bg-gray-700 transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 mb-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" /></svg>
+                        <span class="text-sm">Comprar materiais</span>
+                    </a>
+                </div>
+            </section>
+        </main>
+
+        <footer class="text-center mt-16 text-gray-500 text-sm">
+            <p>&copy; 2025 - Todos os direitos reservados.</p>
+        </footer>
+
+    </div>
+
+</body>
+</html>

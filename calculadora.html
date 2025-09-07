@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale-1.0">
+    <title>Calculadora Inteligente - Fábrica de Amigurumi</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { font-family: 'Poppins', sans-serif; background-color: #000; color: #fff; }
+        .input-field { background-color: #f0f0f0; border: 1px solid #ccc; color: #333; padding: 8px; border-radius: 5px; text-align: right; }
+        .input-group { display: flex; gap: 10px; align-items: center; margin-bottom: 15px; justify-content: space-between; }
+        .input-group label { color: #fff; }
+        .btn-green { background-color: #22c55e; color: #fff; font-weight: bold; padding: 12px 20px; border-radius: 5px; cursor: pointer; text-align: center; display: block; }
+        .main-container { max-width: 600px; margin: auto; background-color: #000; padding: 20px; }
+        .section-box { background-color: #1a1a1a; border: 1px solid #22c55e; padding: 20px; border-radius: 10px; margin-bottom: 20px; }
+    </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="main-container">
+        <header class="flex justify-between items-center mb-8">
+            <h1 class="text-2xl font-bold text-green-400">Calculadora Inteligente</h1>
+            <a href="index.html" class="text-gray-400 hover:text-white">fechar X</a>
+        </header>
+
+        <div class="section-box">
+            <label for="amigurumiName" class="block text-green-400 mb-2 text-center">Qual amigurumi você vai Calcular?</label>
+            <input type="text" id="amigurumiName" placeholder="Ex.: Polvo Recem Nascido" class="w-full p-2 bg-gray-200 text-black border border-gray-700 rounded text-center">
+        </div>
+
+        <div class="space-y-4">
+            <div class="input-group">
+                <label for="corpo">1. Gasto com Corpo da peça</label>
+                <input type="number" id="corpo" placeholder="R$ 0,00" class="cost-input input-field" oninput="calculateTotal()">
+            </div>
+            <div class="input-group">
+                <label for="cabelo">2. Gasto com Cabelo da peça</label>
+                <input type="number" id="cabelo" placeholder="R$ 0,00" class="cost-input input-field" oninput="calculateTotal()">
+            </div>
+            <div class="input-group">
+                <label for="vestido">3. Gasto com Vestido da peça</label>
+                <input type="number" id="vestido" placeholder="R$ 0,00" class="cost-input input-field" oninput="calculateTotal()">
+            </div>
+            <div class="input-group">
+                <label for="bolsa">4. Gasto com Bolsa da peça</label>
+                <input type="number" id="bolsa" placeholder="R$ 0,00" class="cost-input input-field" oninput="calculateTotal()">
+            </div>
+            <div class="input-group">
+                <label for="sapatos">5. Gasto com Sapatos da peça</label>
+                <input type="number" id="sapatos" placeholder="R$ 0,00" class="cost-input input-field" oninput="calculateTotal()">
+            </div>
+            <div class="input-group">
+                <label for="acessorios">6. Gastos com olhos, nariz, boca, etc...</label>
+                <input type="number" id="acessorios" placeholder="R$ 0,00" class="cost-input input-field" oninput="calculateTotal()">
+            </div>
+            <div class="input-group">
+                <label for="maoDeObra">Valor da sua Mão de Obra 💪</label>
+                <input type="number" id="maoDeObra" placeholder="R$ 0,00" class="cost-input input-field" oninput="calculateTotal()">
+            </div>
+            <div class="input-group">
+                <label for="lucro">Digite quanto você quer ganhar de lucro (%)</label>
+                <input type="number" id="lucro" placeholder="30" class="input-field w-24 text-center" oninput="calculateTotal()">
+            </div>
+        </div>
+
+        <div class="mt-8 text-center">
+            <div class="btn-green">Valor a Cobrar</div>
+            <div id="result" class="mt-4 text-3xl font-bold text-green-400">R$ 0,00</div>
+        </div>
+    </div>
+
+    <script>
+        function calculateTotal() {
+            const inputs = document.querySelectorAll('.cost-input');
+            let totalCost = 0;
+            inputs.forEach(input => {
+                totalCost += parseFloat(input.value) || 0;
+            });
+
+            const lucroPercent = parseFloat(document.getElementById('lucro').value) || 0;
+            
+            // O lucro é calculado sobre o custo total (materiais + mão de obra)
+            const lucroValor = totalCost * (lucroPercent / 100);
+            const finalPrice = totalCost + lucroValor;
+
+            document.getElementById('result').innerText = `R$ ${finalPrice.toFixed(2).replace('.', ',')}`;
+        }
+        // Calcula o total ao carregar a página para garantir que o valor inicial seja R$ 0,00
+        calculateTotal();
+    </script>
+</body>
+</html>
